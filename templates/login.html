@@ -1,30 +1,45 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>8UP - Log In</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}8UP | Log In{% endblock %}
 
-  <div class="box">
-    <h1>8UP</h1>
-    <h2>Log In</h2>
+{% block content %}
+<div class="page">
 
-    <form>
-      <label>Email</label>
-      <input type="email" placeholder="Enter your email" required>
+  <!-- Left side: welcome text -->
+  <div class="welcome">
+    <h1 class="logo">8<span>UP</span></h1>
+    <h2>Eat local. Eat confident.</h2>
+    <p>Your MMU campus hub for food discovery, student businesses and easy bill splitting.</p>
 
-      <label>Password</label>
-      <input type="password" placeholder="Enter your password" required>
+    <ul>
+      <li>🎥 Short video previews of local dishes</li>
+      <li>🛒 Order from student sellers on campus</li>
+      <li>🧾 Split group bills in seconds</li>
+    </ul>
+  </div>
+
+  <!-- Right side: the form -->
+  <div class="card">
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to your 8UP account</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@student.mmu.edu.my" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
 
       <button type="submit">Log In</button>
     </form>
 
-    <p><a href="#">Forgot password?</a></p>
-    <p>New to 8UP? <a href="signup.html">Create an account</a></p>
+    <p class="switch">New to 8UP? <a href="{{ url_for('signup') }}">Create an account</a></p>
   </div>
 
-</body>
-</html>
+</div>
+{% endblock %}
