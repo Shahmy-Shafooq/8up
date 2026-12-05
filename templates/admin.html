@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Dashboard - Manage Users</h2>
+        <p><a href="/">← Return to Main Page</a></p>
+
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; text-align: left;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td><strong>{{ user[2] }}</strong></td>
+                    <td>
+                        {% if user[2] != 'admin' %}
+                        <form action="/admin/delete/{{ user[0] }}" method="POST" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Delete this user?');">Delete</button>
+                        </form>
+                        {% else %}
+                        <em>System Admin</em>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
