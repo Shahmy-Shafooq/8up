@@ -1,0 +1,272 @@
+/* ===== Colours: change these to restyle the whole site ===== */
+:root {
+  --orange: #ff6b35;
+  --orange-dark: #e4511d;
+  --yellow: #ffc233;
+  --navy: #1f2a44;
+  --cream: #fff7ee;
+  --grey: #6b7280;
+  --border: #e5ded4;
+}
+
+/* ===== Basics ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, var(--navy), #3a2e5f);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--orange-dark);
+  font-weight: 600;
+}
+
+/* ===== Page layout: welcome text on the left, card on the right ===== */
+.page {
+  max-width: 950px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.page.single {
+  justify-content: center;
+}
+
+/* ===== Welcome side ===== */
+.welcome {
+  color: white;
+  flex: 1;
+}
+
+.logo {
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--yellow);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.logo.small {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.welcome h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d8d8ee;
+  margin-bottom: 20px;
+}
+
+.welcome ul {
+  list-style: none;
+}
+
+.welcome li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* ===== White card ===== */
+.card {
+  background: var(--cream);
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card h2 {
+  font-size: 26px;
+}
+
+.sub {
+  color: var(--grey);
+  margin: 4px 0 18px 0;
+}
+
+/* ===== Form ===== */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+button,
+.button-link {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background: var(--orange);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover,
+.button-link:hover {
+  background: var(--orange-dark);
+}
+
+.switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+/* ===== Consumer / Seller choice ===== */
+.roles {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.role {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* hide the round radio button, we style the box instead */
+.role input {
+  display: none;
+}
+
+.role span {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+.role small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--grey);
+  margin-top: 3px;
+}
+
+/* the box that is selected */
+.role input:checked + span {
+  border-color: var(--orange);
+  background: #ffefe6;
+}
+
+/* ===== Messages (errors and success) ===== */
+.message {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.message.success {
+  background: #e3f6e8;
+  color: #1a7f37;
+}
+
+/* ===== Home page extras ===== */
+.badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: var(--grey);
+}
+
+.badge.admin    { background: #7c3aed; }
+.badge.seller   { background: var(--orange); }
+.badge.consumer { background: #0d9488; }
+
+.note {
+  background: white;
+  border: 2px dashed var(--border);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* ===== Small screens (phones): stack the two sides ===== */
+@media (max-width: 800px) {
+  .page {
+    flex-direction: column;
+    gap: 25px;
+    justify-content: center;
+  }
+
+  .logo {
+    font-size: 56px;
+    margin-bottom: 10px;
+  }
+
+  .welcome {
+    text-align: center;
+  }
+
+  .welcome h2 {
+    font-size: 24px;
+  }
+
+  .welcome ul {
+    display: none;
+  }
+}
