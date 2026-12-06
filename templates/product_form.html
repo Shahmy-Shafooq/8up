@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>{{ "Edit product" if product else "Add product" }}</h1>
+
+<form method="POST" enctype="multipart/form-data" class="form-card">
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <label for="title">Title</label>
+    <input id="title" name="title" placeholder="e.g. Nasi Lemak" required
+           value="{{ product['title'] if product else '' }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description"
+              placeholder="Tell students about it">{{ product['description'] if product and product['description'] else '' }}</textarea>
+
+    <label for="price">Price (RM)</label>
+    <input id="price" name="price" type="number" step="0.01" min="0"
+           placeholder="0.00" required
+           value="{{ product['price'] if product else '' }}">
+
+    <label for="category">Category</label>
+    <input id="category" name="category" placeholder="e.g. Food"
+           value="{{ product['category'] if product and product['category'] else '' }}">
+
+    <label for="image">Product picture</label>
+   {% if product and product["image"] %}
+<img src="{{ url_for('static', filename='uploads/' ~ product['image']) }}"
+     class="current-img" alt="Current picture">
+<label class="check">
+    <input type="checkbox" name="remove_image" value="1">
+    Remove this picture
+</label>
+<small class="hint">Or choose a new file below to replace it.</small>
+{% endif %}
+    <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+
+    <div class="form-actions">
+        <button type="submit" class="btn">{{ "Save changes" if product else "Save product" }}</button>
+        <a href="{{ url_for('products.list_products') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
