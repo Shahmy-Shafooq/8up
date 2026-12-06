@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8UP | Welcome</title>
+  <title>8UP | Log In</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -22,49 +22,29 @@
         <span class="secure-label">ACCOUNT ACCESS</span>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Account action">
-        <button class="tab active" id="loginTab" type="button">Log in</button>
-        <button class="tab" id="signupTab" type="button">Create account</button>
-      </div>
-
       <div class="form-heading">
-        <h2 id="formTitle">Welcome back</h2>
-        <p id="formSubtitle">Log in to continue to your 8UP account.</p>
+        <h2>Welcome back</h2>
+        <p>Log in to continue to your 8UP account.</p>
       </div>
 
-      <form id="authForm">
-        <div class="field" id="nameField" hidden>
-          <label for="name">Full name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" />
-        </div>
-
+      <!-- Form posts directly to Flask's /login route -->
+      <form action="/login" method="POST">
         <div class="field">
           <label>Username</label>
-<input type="text" name="username" placeholder="Enter username" required>
+          <input type="text" name="username" placeholder="Enter username" required>
         </div>
 
         <div class="field">
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required />
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required />
         </div>
 
-        <div class="field">
-          <label for="role">I want to join as a</label>
-          <select id="role" name="role" required>
-            <option value="customer">Customer</option>
-            <option value="seller">Seller</option>
-          </select>
-        </div>
-
-        <button class="submit-btn" id="submitBtn" type="submit">Log in to 8UP <span>→</span></button>
-        <p class="message" id="message" role="status" aria-live="polite"></p>
+        <button class="submit-btn" type="submit">Log in to 8UP <span>→</span></button>
       </form>
 
-      <p class="switch-copy" id="switchCopy">New to 8UP? <button id="switchMode" type="button">Create an account</button></p>
+      <p class="switch-copy">New to 8UP? <a href="/register">Create an account</a></p>
       <p class="fine-print">By continuing, you agree to use 8UP responsibly.</p>
     </section>
   </main>
-  <script src="app.py"></script>
-  
 </body>
 </html>

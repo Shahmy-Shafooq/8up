@@ -7,7 +7,6 @@ app = Flask(__name__)
 def init_db():
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
-    # Table includes username, password, and role ('user', 'seller', or 'admin')
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -26,17 +25,20 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Home Page
+# Home Page (Login Page)
 @app.route('/')
 def index():
     return render_template('index.html')
 
-# Handle Registration
-@app.route('/register', methods=['POST'])
+# Handle Registration (GET to view page, POST to submit form)
+@app.route('/register', methods=['GET', 'POST'])
 def register():
+    if request.method == 'GET':
+        return render_template('register.html')
+    
     username = request.form['username']
     password = request.form['password']
-    role = request.form['role']  # 'user' or 'seller'
+    role = request.form['role']
     
     try:
         conn = sqlite3.connect('database.db')
@@ -44,9 +46,9 @@ def register():
         cursor.execute('INSERT INTO users (username, password, role) VALUES (?, ?, ?)', (username, password, role))
         conn.commit()
         conn.close()
-        return "Registration successful! <a href='/'>Go back</a>"
+        return "Registration successful! <a href='/'>Go back to login</a>"
     except sqlite3.IntegrityError:
-        return "Username already exists! <a href='/'>Go back</a>"
+        return "Username already exists! <a href='/register'>Try again</a>"
 
 # Handle Login & Route to Admin Dashboard if Admin
 @app.route('/login', methods=['POST'])
@@ -63,7 +65,6 @@ def login():
     if user:
         user_id, uname, role = user
         if role == 'admin':
-            # Redirect admin directly to the admin dashboard
             return redirect(url_for('admin_dashboard'))
         return f"Welcome back, {uname}! You are logged in as a <b>{role}</b>. <a href='/'>Go back</a>"
     else:
