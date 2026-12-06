@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U8-Hub | Campus Food & Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">U8-Hub</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/discover">Food Videos</a>
+            <a href="/usplit">U-Split Bill</a>
+            <a href="/login" class="btn-login">Login</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Discover Campus Eats & Cyberjaya Flavors</h1>
+        <p>Support student micro-businesses, explore local Malaysian dishes, and split group bills effortlessly.</p>
+        <div class="hero-actions">
+            <a href="/discover" class="btn-primary">Watch Food Clips</a>
+            <a href="/usplit" class="btn-secondary">Split a Bill</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Trending Dishes / Daily Specials -->
+        <section>
+            <h2>Trending Dishes & Daily Specials</h2>
+            <div class="card-grid">
+                {% for dish in dishes %}
+                <div class="card">
+                    <h3>{{ dish.title }}</h3>
+                    <p class="subtitle">by {{ dish.vendor }}</p>
+                    <div class="card-footer">
+                        <span class="price">{{ dish.price }}</span>
+                        <span class="likes">❤️ {{ dish.likes }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Active Sellers & Featured Vendors -->
+        <section>
+            <h2>Active Campus Sellers</h2>
+            <div class="card-grid">
+                {% for vendor in vendors %}
+                <div class="card">
+                    <span class="badge">{{ vendor.tag }}</span>
+                    <h3>{{ vendor.name }}</h3>
+                    <p class="promo">{{ vendor.promo }}</p>
+                    <div class="card-footer">
+                        <span>⭐ {{ vendor.rating }}</span>
+                        <a href="#">Visit Shop →</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

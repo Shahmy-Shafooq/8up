@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBites — Student Food & Business Discovery</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1a1d20;
+      --muted: #6c757d;
+      --accent: #ff4d4f;
+      --accent-soft: #fff1f0;
+      --border: #e9ecef;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .search-bar {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 260px;
+      font-size: 0.9rem;
+    }
+
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    h2 { font-size: 1.3rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    section { margin-bottom: 40px; }
+
+    /* 1. Business Discovery Feed (Featured Vendors, Active Sellers, Daily Specials) */
+    .filter-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tab {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .vendor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .vendor-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease;
+    }
+    .vendor-card:hover { transform: translateY(-3px); }
+    .badge-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.75rem; font-weight: 700; }
+    .badge-featured { background: #fff7e6; color: #d46b08; padding: 3px 8px; border-radius: 6px; }
+    .badge-live { color: #28a745; display: flex; align-items: center; gap: 4px; }
+    .dot { width: 8px; height: 8px; background: #28a745; border-radius: 50%; display: inline-block; }
+    .special-box {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* 2. TikTok-Style Food Discovery Feed */
+    .reels-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+    }
+    .reel-card {
+      flex: 0 0 260px;
+      height: 440px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .reel-card video, .reel-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.75;
+      z-index: 0;
+    }
+    .reel-top, .reel-bottom { position: relative; z-index: 1; }
+    .reel-tag {
+      background: rgba(0,0,0,0.6);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .reel-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .reel-info h4 { font-size: 1rem; margin-bottom: 4px; }
+    .reel-info p { font-size: 0.8rem; opacity: 0.9; }
+    .reel-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .action-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      backdrop-filter: blur(4px);
+    }
+    .action-btn.liked { background: var(--accent); }
+    .count-label { font-size: 0.75rem; font-weight: 700; margin-top: 2px; text-align: center; }
+
+    /* 3. Trending Dishes & Engagement Counters */
+    .trending-list { display: flex; flex-direction: column; gap: 12px; }
+    .dish-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dish-rank { font-size: 1.2rem; font-weight: 800; color: var(--accent); width: 32px; }
+    .dish-meta { flex: 1; min-width: 200px; }
+    .dish-meta h4 { font-size: 1rem; }
+    .dish-meta span { font-size: 0.85rem; color: var(--muted); }
+    .engagement-group { display: flex; gap: 10px; }
+    .eng-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eng-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CampusBites</div>
+    <input type="text" class="search-bar" id="searchInput" placeholder="Search sellers, dishes, reviews..." />
+  </header>
+
+  <main class="container">
+
+    <!-- 1. BUSINESS DISCOVERY FEED -->
+    <section>
+      <h2>🏪 Business Discovery Feed</h2>
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">All Businesses</button>
+        <button class="tab" data-filter="featured">⭐ Featured Vendors</button>
+        <button class="tab" data-filter="special">🔥 Daily Specials</button>
+      </div>
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </section>
+
+    <!-- 2. TIKTOK-STYLE FOOD DISCOVERY FEED -->
+    <section>
+      <h2>📱 Food Reviews & Student Seller Clips</h2>
+      <div class="reels-track" id="reelsTrack"></div>
+    </section>
+
+    <!-- 3. TRENDING DISHES & ENGAGEMENT COUNTERS -->
+    <section>
+      <h2>📈 Trending Dishes</h2>
+      <div class="trending-list" id="trendingList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // --- MOCK DATA (Replace with fetch() calls to your backend API later) ---
+    const vendors = [
+      { name: "Nasi Lemak Dorm 4", category: "Student Kitchen", active: true, featured: true, special: "20% Off Ayam Goreng Combo until 8 PM" },
+      { name: "Brew & Study Coffee", category: "Campus Cafe", active: true, featured: true, special: "Free Iced Latte upgrade with any bagel" },
+      { name: "Aisha's Matcha & Bakes", category: "Student Baker", active: true, featured: false, special: "Buy 2 Burnt Cheesecakes, Get 1 Free" },
+      { name: "Midnight Smash Burgers", category: "Food Truck", active: false, featured: false, special: null }
+    ];
+
+    const clips = [
+      { id: 1, tag: "Student Seller Clip", title: "Fresh Batch Brownies!", author: "@aisha.bakes", likes: 342, views: "2.1k", bg: "linear-gradient(135deg, #ff758c, #ff7eb3)" },
+      { id: 2, tag: "Food Review", title: "Rating RM6 Campus Ramen", author: "@foodie_danish", likes: 891, views: "5.4k", bg: "linear-gradient(135deg, #43e97b, #38f9d7)" },
+      { id: 3, tag: "Student Seller Clip", title: "POV: Packing 50 Lunchboxes", author: "@nasilemak_d4", likes: 519, views: "3.8k", bg: "linear-gradient(135deg, #fa709a, #fee140)" },
+      { id: 4, tag: "Food Review", title: "Best Iced Matcha on Campus?", author: "@sara.eats", likes: 410, views: "1.9k", bg: "linear-gradient(135deg, #667eea, #764ba2)" }
+    ];
+
+    const trendingDishes = [
+      { id: 101, name: "Spicy Korean Popcorn Chicken", vendor: "Dorm 4 Kitchen", orders: 148, likes: 312, liked: false },
+      { id: 102, name: "Strawberry Matcha Cloud", vendor: "Aisha's Matcha & Bakes", orders: 121, likes: 289, liked: false },
+      { id: 103, name: "Double Cheesy Smash Burger", vendor: "Midnight Smash Burgers", orders: 97, likes: 204, liked: false }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+
+    // 1. Render Business Discovery Feed
+    function renderVendors(filter = "all", query = "") {
+      const grid = document.getElementById("vendorGrid");
+      const filtered = vendors.filter(v => {
+        const matchesFilter =
+          filter === "all" ||
+          (filter === "featured" && v.featured) ||
+          (filter === "special" && v.special !== null);
+        const matchesQuery = v.name.toLowerCase().includes(query.toLowerCase());
+        return matchesFilter && matchesQuery;
+      });
+
+      grid.innerHTML = filtered.map(v => `
+        <div class="vendor-card">
+          <div class="badge-row">
+            ${v.featured ? '<span class="badge-featured">⭐ Featured</span>' : '<span></span>'}
+            <span class="badge-live" style="color:${v.active ? '#28a745' : '#6c757d'}">
+              <span class="dot" style="background:${v.active ? '#28a745' : '#6c757d'}"></span>
+              ${v.active ? 'Open Now' : 'Offline'}
+            </span>
+          </div>
+          <h3>${v.name}</h3>
+          <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">${v.category}</p>
+          ${v.special ? `<div class="special-box">🔥 ${v.special}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    // 2. Render TikTok-Style Clips
+    function renderClips() {
+      const track = document.getElementById("reelsTrack");
+      track.innerHTML = clips.map(clip => `
+        <div class="reel-card">
+          <div class="reel-bg" style="background: ${clip.bg};"></div>
+          <!-- Replace the div above with: <video src="your-video.mp4" autoplay muted loop playsinline></video> -->
+          <div class="reel-top">
+            <span class="reel-tag">${clip.tag}</span>
+          </div>
+          <div class="reel-bottom">
+            <div class="reel-info">
+              <h4>${clip.title}</h4>
+              <p>${clip.author} • ${clip.views} views</p>
+            </div>
+            <div class="reel-actions">
+              <div>
+                <button class="action-btn" onclick="toggleClipLike(${clip.id}, this)">♥</button>
+                <div class="count-label" id="clip-likes-${clip.id}">${clip.likes}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleClipLike(id, btn) {
+      const clip = clips.find(c => c.id === id);
+      const isLiked = btn.classList.toggle("liked");
+      clip.likes += isLiked ? 1 : -1;
+      document.getElementById(`clip-likes-${id}`).textContent = clip.likes;
+    }
+
+    // 3. Render Trending Dishes & Engagement Counters
+    function renderTrending() {
+      const list = document.getElementById("trendingList");
+      list.innerHTML = trendingDishes.map((dish, idx) => `
+        <div class="dish-row">
+          <div class="dish-rank">#${idx + 1}</div>
+          <div class="dish-meta">
+            <h4>${dish.name}</h4>
+            <span>by ${dish.vendor}</span>
+          </div>
+          <div class="engagement-group">
+            <button class="eng-btn ${dish.liked ? 'active' : ''}" onclick="toggleDishLike(${dish.id})">
+              ❤️ <span>${dish.likes}</span>
+            </button>
+            <button class="eng-btn" onclick="incrementOrder(${dish.id})">
+              🔥 <span>${dish.orders} ordered</span>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleDishLike(id) {
+      const dish = trendingDishes.find(d => d.id === id);
+      dish.liked = !dish.liked;
+      dish.likes += dish.liked ? 1 : -1;
+      renderTrending();
+    }
+
+    function incrementOrder(id) {
+      const dish = trendingDishes.find(d => d.id === id);
+      dish.orders += 1;
+      renderTrending();
+    }
+
+    // --- EVENT LISTENERS ---
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderVendors(tab.dataset.filter, document.getElementById("searchInput").value);
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const activeFilter = document.querySelector(".tab.active").dataset.filter;
+      renderVendors(activeFilter, e.target.value);
+    });
+
+    // Initial Load
+    renderVendors();
+    renderClips();
+    renderTrending();
+  </script>
+</body>
+</html>
