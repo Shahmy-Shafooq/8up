@@ -5,11 +5,9 @@
             "name": "Run 8UP in Chrome",
             "type": "debugpy",
             "request": "launch",
-<<<<<<< HEAD
             "name": "Launch Chrome against localhost",
             "url": "http://localhost:5000",
             "webRoot": "${workspaceFolder}"
-=======
             "program": "${workspaceFolder}/app.py",
             "console": "integratedTerminal",
             "serverReadyAction": {
@@ -17,7 +15,6 @@
                 "uriFormat": "http://127.0.0.1:%s",
                 "action": "openExternally"
             }
->>>>>>> main
         }
     ]
 }

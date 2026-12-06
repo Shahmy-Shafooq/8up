@@ -1,12 +1,9 @@
-<<<<<<< HEAD
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
-=======
-from flask import Flask, render_template
 from products import products_bp
->>>>>>> main
 
 app = Flask(__name__)
+app.secret_key = 'change-this-to-any-long-random-text'
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB max upload
 app.register_blueprint(products_bp)
 
@@ -33,6 +30,12 @@ def init_db():
     conn.close()
 
 # Home Page (Login Page)
+def redirect_by_role(role):
+    if role == 'admin':
+        return redirect(url_for('admin_dashboard'))
+    if role == 'seller':
+        return redirect(url_for('products.list_products'))
+    return redirect(url_for('home'))
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -42,40 +45,48 @@ def index():
 def register():
     if request.method == 'GET':
         return render_template('register.html')
-    
+
     username = request.form['username']
     password = request.form['password']
     role = request.form['role']
-    
+    if role not in ('user', 'seller'):   # nobody can sign up as admin
+        role = 'user'
+
     try:
         conn = sqlite3.connect('database.db')
         cursor = conn.cursor()
-        cursor.execute('INSERT INTO users (username, password, role) VALUES (?, ?, ?)', (username, password, role))
+        cursor.execute('INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+                       (username, password, role))
+        new_id = cursor.lastrowid
         conn.commit()
         conn.close()
-        return "Registration successful! <a href='/'>Go back to login</a>"
     except sqlite3.IntegrityError:
         return "Username already exists! <a href='/register'>Try again</a>"
+
+    session['user_id'] = new_id
+    session['username'] = username
+    session['role'] = role
+    return redirect_by_role(role)
 
 # Handle Login & Route to Admin Dashboard if Admin
 @app.route('/login', methods=['POST'])
 def login():
     username = request.form['username']
     password = request.form['password']
-    
+
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
-    cursor.execute('SELECT id, username, role FROM users WHERE username = ? AND password = ?', (username, password))
+    cursor.execute('SELECT id, username, role FROM users WHERE username = ? AND password = ?',
+                   (username, password))
     user = cursor.fetchone()
     conn.close()
-    
+
     if user:
-        user_id, uname, role = user
-        if role == 'admin':
-            return redirect(url_for('admin_dashboard'))
-        return f"Welcome back, {uname}! You are logged in as a <b>{role}</b>. <a href='/'>Go back</a>"
-    else:
-        return "Invalid username or password! <a href='/'>Go back</a>"
+        session['user_id'] = user[0]
+        session['username'] = user[1]
+        session['role'] = user[2]
+        return redirect_by_role(user[2])
+    return "Invalid username or password! <a href='/'>Go back</a>"
 
 # Admin Dashboard: View all users
 @app.route('/admin')
@@ -96,6 +107,9 @@ def delete_user(user_id):
     conn.commit()
     conn.close()
     return redirect(url_for('admin_dashboard'))
+@app.route('/home')
+def home():
+    return render_template('homepage.html')
 
 if __name__ == '__main__':
     init_db()
