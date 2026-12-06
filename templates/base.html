@@ -2,17 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>8UP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav>
-    <a href="/">8UP</a>
-    <a href="{{ url_for('products.create_product') }}">Add product</a>
+    <nav class="navbar">
+        <a href="/" class="logo">8UP<span>.</span></a>
+        <div class="nav-links">
+            <a href="{{ url_for('products.list_products') }}">Products</a>
+            <a href="{{ url_for('products.create_product') }}" class="nav-cta">Add product</a>
+        </div>
     </nav>
-    {% block content %}
-<h1>Welcome to 8UP</h1>
-<a href="{{ url_for('products.create_product') }}" class="btn">Add product</a>
-{% endblock %}
+
+    <main class="container">
+        {% block content %}
+        <section class="hero">
+            <div class="eyebrow">Your campus marketplace</div>
+            <h1>Buy local.<br><span>Sell smart.</span></h1>
+            <p>Discover student sellers, food and services across campus.</p>
+            <a href="{{ url_for('products.list_products') }}" class="btn">Browse products</a>
+        </section>
+        {% endblock %}
+    </main>
 </body>
 </html>

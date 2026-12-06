@@ -1,27 +1,158 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+import os
 import sqlite3
+import uuid
+
+from flask import (Blueprint, render_template, request, redirect,
+                   url_for, abort, current_app)
 
 products_bp = Blueprint("products", __name__)
+
+# Fake seller until Thureyya's login is merged.
+CURRENT_SELLER_ID = 1
+
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "gif"}
+IMAGE_ERROR = "Please upload a PNG, JPG, WEBP or GIF image."
+
 
 def get_db():
     conn = sqlite3.connect("8up.db")
     conn.row_factory = sqlite3.Row
     return conn
 
+
+def save_image(file):
+    """Save an uploaded image with a random name. Returns the filename, or None if invalid."""
+    if "." not in file.filename:
+        return None
+    ext = file.filename.rsplit(".", 1)[1].lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        return None
+    filename = f"{uuid.uuid4().hex}.{ext}"
+    upload_dir = os.path.join(current_app.static_folder, "uploads")
+    os.makedirs(upload_dir, exist_ok=True)
+    file.save(os.path.join(upload_dir, filename))
+    return filename
+
+
+def delete_image(filename):
+    if not filename:
+        return
+    path = os.path.join(current_app.static_folder, "uploads", filename)
+    if os.path.exists(path):
+        os.remove(path)
+
+
+def get_product_or_404(conn, product_id):
+    product = conn.execute(
+        "SELECT * FROM products WHERE id = ?", (product_id,)
+    ).fetchone()
+    if product is None:
+        abort(404)
+    if product["seller_id"] != CURRENT_SELLER_ID:
+        abort(403)
+    return product
+
+
+@products_bp.route("/products")
+def list_products():
+    conn = get_db()
+    products = conn.execute("SELECT * FROM products ORDER BY id DESC").fetchall()
+    conn.close()
+    return render_template("product_list.html", products=products)
+
+
 @products_bp.route("/products/new", methods=["GET", "POST"])
 def create_product():
+    error = None
     if request.method == "POST":
-        title = request.form["title"]
-        description = request.form["description"]
-        price = request.form["price"]
-        category = request.form["category"]
-        seller_id = 1  # fake seller
-        conn = get_db()
-        conn.execute(
-            "INSERT INTO products (seller_id, title, description, price, category) VALUES (?, ?, ?, ?, ?)",
-            (seller_id, title, description, price, category),
-        )
-        conn.commit()
-        conn.close()
-        return redirect(url_for("home"))
-    return render_template("product_form.html")
+        image = None
+        file = request.files.get("image")
+        if file and file.filename:
+            image = save_image(file)
+            if image is None:
+                error = IMAGE_ERROR
+
+        if error is None:
+            conn = get_db()
+            conn.execute(
+                "INSERT INTO products (seller_id, title, description, price, category, image) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    CURRENT_SELLER_ID,
+                    request.form["title"].strip(),
+                    request.form["description"].strip(),
+                    request.form["price"],
+                    request.form["category"].strip(),
+                    image,
+                ),
+            )
+            conn.commit()
+            conn.close()
+            return redirect(url_for("products.list_products"))
+    return render_template("product_form.html", product=None, error=error)
+
+
+@products_bp.route("/products/<int:product_id>/edit", methods=["GET", "POST"])
+def edit_product(product_id):
+    conn = get_db()
+    product = get_product_or_404(conn, product_id)
+    error = None
+
+    if request.method == "POST":
+        image = product["image"]
+        remove = request.form.get("remove_image") == "1"
+        file = request.files.get("image")
+
+        if file and file.filename:
+            # A new upload replaces the old picture (and wins over the checkbox)
+            new_image = save_image(file)
+            if new_image is None:
+                error = IMAGE_ERROR
+            else:
+                delete_image(product["image"])
+                image = new_image
+        elif remove:
+            # No new file, but the seller ticked "Remove picture"
+            delete_image(product["image"])
+            image = None
+
+        if error is None:
+            conn.execute(
+                "UPDATE products SET title = ?, description = ?, price = ?, "
+                "category = ?, image = ? WHERE id = ?",
+                (
+                    request.form["title"].strip(),
+                    request.form["description"].strip(),
+                    request.form["price"],
+                    request.form["category"].strip(),
+                    image,
+                    product_id,
+                ),
+            )
+            conn.commit()
+            conn.close()
+            return redirect(url_for("products.list_products"))
+
+    conn.close()
+    return render_template("product_form.html", product=product, error=error)
+
+
+@products_bp.route("/products/<int:product_id>/delete", methods=["POST"])
+def delete_product(product_id):
+    conn = get_db()
+    product = get_product_or_404(conn, product_id)
+    conn.execute("DELETE FROM products WHERE id = ?", (product_id,))
+    conn.commit()
+    conn.close()
+    delete_image(product["image"])
+    return redirect(url_for("products.list_products"))
+
+
+@products_bp.route("/products/<int:product_id>/toggle-stock", methods=["POST"])
+def toggle_stock(product_id):
+    conn = get_db()
+    get_product_or_404(conn, product_id)
+    conn.execute("UPDATE products SET in_stock = 1 - in_stock WHERE id = ?", (product_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("products.list_products"))

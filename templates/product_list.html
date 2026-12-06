@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Products</h1>
+    <a href="{{ url_for('products.create_product') }}" class="btn">+ Add product</a>
+</div>
+
+{% if products %}
+<div class="product-grid">
+    {% for p in products %}
+    <article class="product-card">
+        {% if p["image"] %}
+<img src="{{ url_for('static', filename='uploads/' ~ p['image']) }}"
+     alt="{{ p['title'] }}" class="product-img">
+{% else %}
+<div class="product-img placeholder">No image</div>
+{% endif %}
+        <div class="product-top">
+            <span class="tag">{{ p["category"] or "Uncategorised" }}</span>
+            <span class="badge {{ 'in' if p['in_stock'] else 'out' }}">
+                {{ "In stock" if p["in_stock"] else "Out of stock" }}
+            </span>
+        </div>
+        <h3>{{ p["title"] }}</h3>
+        <p class="desc">{{ p["description"] or "" }}</p>
+        <p class="price">RM {{ "%.2f"|format(p["price"]) }}</p>
+
+        <div class="actions">
+            <a href="{{ url_for('products.edit_product', product_id=p['id']) }}"
+               class="btn btn-outline btn-sm">Edit</a>
+
+            <form method="POST" class="inline"
+                  action="{{ url_for('products.toggle_stock', product_id=p['id']) }}">
+                <button type="submit" class="btn btn-outline btn-sm">
+                    {{ "Mark out of stock" if p["in_stock"] else "Mark in stock" }}
+                </button>
+            </form>
+
+            <form method="POST" class="inline"
+                  action="{{ url_for('products.delete_product', product_id=p['id']) }}"
+                  onsubmit="return confirm('Delete this product?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">No products yet. Add your first one.</p>
+{% endif %}
+{% endblock %}
