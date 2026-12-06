@@ -1,10 +1,6 @@
-<<<<<<< HEAD
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
-=======
-from flask import Flask, render_template
 from products import products_bp
->>>>>>> main
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB max upload
