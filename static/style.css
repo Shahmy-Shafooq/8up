@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #171717;
+  --muted: #777875;
+  --line: #e7e7e2;
+  --lime: #d7f36a;
+  --paper: #f7f8f2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+.page {
+  width: min(1100px, calc(100% - 40px));
+  min-height: 680px;
+  margin: 5vh auto;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  background: #fff;
+  border: 1px solid #ededE8;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(30, 35, 20, .08);
+}
+.intro {
+  position: relative;
+  padding: 48px 54px;
+  background: #1d2118;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  color: white;
+  font: 800 30px 'Manrope', sans-serif;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+.brand span { color: var(--lime); }
+.eyebrow {
+  margin: auto 0 20px;
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+h1 {
+  margin: 0;
+  font: 800 clamp(42px, 5vw, 65px)/1.08 'Manrope', sans-serif;
+  letter-spacing: -3.5px;
+}
+h1 span { color: var(--lime); }
+.intro-copy {
+  max-width: 340px;
+  margin-top: 24px;
+  color: #c4c7bc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.intro-bottom {
+  margin-top: auto;
+  padding-top: 65px;
+  color: #9ca18f;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.auth-panel {
+  padding: 42px clamp(28px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 42px; }
+.small-brand { font: 800 19px 'Manrope', sans-serif; letter-spacing: -1px; }
+.secure-label { color: #92948d; font-size: 9px; letter-spacing: 1.6px; font-weight: 700; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); gap: 26px; }
+.tab {
+  padding: 0 0 13px;
+  background: transparent;
+  border: 0;
+  color: #9a9b96;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab.active { color: var(--ink); border-color: #1d2118; }
+.form-heading { margin: 30px 0 24px; }
+h2 { margin: 0 0 8px; font: 700 27px 'Manrope', sans-serif; letter-spacing: -1px; }
+.form-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+.field { margin-bottom: 17px; }
+.field label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; }
+input, select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: 13px 'DM Sans', sans-serif;
+  outline: none;
+}
+input:focus, select:focus { border-color: #899d43; box-shadow: 0 0 0 3px rgba(215, 243, 106, .25); }
+input::placeholder { color: #b0b1ab; }
+.submit-btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--lime);
+  color: #1b2012;
+  font: 700 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.submit-btn:hover { background: #c9e85a; }
+.submit-btn:disabled { opacity: .6; cursor: wait; }
+.message { min-height: 18px; margin: 12px 0 0; font-size: 12px; color: #a33d32; line-height: 1.5; }
+.message.success { color: #47721d; }
+.switch-copy { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
+.switch-copy button { padding: 0; border: 0; background: none; color: #29321b; font: 700 12px 'DM Sans', sans-serif; cursor: pointer; }
+.fine-print { margin-top: 38px; color: #a4a59f; text-align: center; font-size: 10px; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .page { width: min(520px, calc(100% - 24px)); margin: 12px auto; grid-template-columns: 1fr; }
+  .intro { min-height: 280px; padding: 28px; }
+  .eyebrow { margin-top: 45px; }
+  h1 { font-size: 43px; }
+  .intro-copy { margin-top: 14px; }
+  .intro-bottom { padding-top: 30px; }
+  .auth-panel { padding: 30px 26px 36px; }
+  .panel-top { margin-bottom: 30px; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8UP | Create Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <a class="brand" href="/">8UP<span>.</span></a>
+      <p class="eyebrow">YOUR MARKETPLACE STARTS HERE</p>
+      <h1>Start selling.<br /><span>Or shopping.</span></h1>
+      <p class="intro-copy">Create your account to get started on 8UP.</p>
+      <div class="intro-bottom">DISCOVER · CONNECT · GROW</div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="panel-top">
+        <span class="small-brand">8UP</span>
+        <span class="secure-label">NEW ACCOUNT</span>
+      </div>
+
+      <div class="form-heading">
+        <h2>Create account</h2>
+        <p>Fill in your details to sign up.</p>
+      </div>
+
+      <!-- Form posts directly to Flask's /register route -->
+      <form action="/register" method="POST">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Choose a username" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required />
+        </div>
+
+        <div class="field">
+          <label for="role">I want to join as a</label>
+          <select id="role" name="role" required>
+            <option value="user">Customer</option>
+            <option value="seller">Seller</option>
+          </select>
+        </div>
+
+        <button class="submit-btn" type="submit">Create Account <span>→</span></button>
+      </form>
+
+      <p class="switch-copy">Already have an account? <a href="/">Log in</a></p>
+      <p class="fine-print">By continuing, you agree to use 8UP responsibly.</p>
+    </section>
+  </main>
+</body>
+</html>

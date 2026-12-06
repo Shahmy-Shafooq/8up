@@ -1,68 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>U8-Hub | Campus Food & Marketplace</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8UP | Log In</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <main class="page">
+    <section class="intro">
+      <a class="brand" href="/">8UP<span>.</span></a>
+      <p class="eyebrow">YOUR MARKETPLACE STARTS HERE</p>
+      <h1>One place.<br /><span>More possibilities.</span></h1>
+      <p class="intro-copy">Join 8UP as a customer or seller and be part of a marketplace built for you.</p>
+      <div class="intro-bottom">DISCOVER · CONNECT · GROW</div>
+    </section>
 
-    <nav class="navbar">
-        <div class="logo">U8-Hub</div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/discover">Food Videos</a>
-            <a href="/usplit">U-Split Bill</a>
-            <a href="/login" class="btn-login">Login</a>
+    <section class="auth-panel">
+      <div class="panel-top">
+        <span class="small-brand">8UP</span>
+        <span class="secure-label">ACCOUNT ACCESS</span>
+      </div>
+
+      <div class="form-heading">
+        <h2>Welcome back</h2>
+        <p>Log in to continue to your 8UP account.</p>
+      </div>
+
+      <!-- Form posts directly to Flask's /login route -->
+      <form action="/login" method="POST">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Enter username" required>
         </div>
-    </nav>
 
-    <header class="hero">
-        <h1>Discover Campus Eats & Cyberjaya Flavors</h1>
-        <p>Support student micro-businesses, explore local Malaysian dishes, and split group bills effortlessly.</p>
-        <div class="hero-actions">
-            <a href="/discover" class="btn-primary">Watch Food Clips</a>
-            <a href="/usplit" class="btn-secondary">Split a Bill</a>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" required />
         </div>
-    </header>
 
-    <main class="container">
-        <!-- Trending Dishes / Daily Specials -->
-        <section>
-            <h2>Trending Dishes & Daily Specials</h2>
-            <div class="card-grid">
-                {% for dish in dishes %}
-                <div class="card">
-                    <h3>{{ dish.title }}</h3>
-                    <p class="subtitle">by {{ dish.vendor }}</p>
-                    <div class="card-footer">
-                        <span class="price">{{ dish.price }}</span>
-                        <span class="likes">❤️ {{ dish.likes }}</span>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </section>
+        <button class="submit-btn" type="submit">Log in to 8UP <span>→</span></button>
+      </form>
 
-        <!-- Active Sellers & Featured Vendors -->
-        <section>
-            <h2>Active Campus Sellers</h2>
-            <div class="card-grid">
-                {% for vendor in vendors %}
-                <div class="card">
-                    <span class="badge">{{ vendor.tag }}</span>
-                    <h3>{{ vendor.name }}</h3>
-                    <p class="promo">{{ vendor.promo }}</p>
-                    <div class="card-footer">
-                        <span>⭐ {{ vendor.rating }}</span>
-                        <a href="#">Visit Shop →</a>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </section>
-    </main>
-
+      <p class="switch-copy">New to 8UP? <a href="/register">Create an account</a></p>
+      <p class="fine-print">By continuing, you agree to use 8UP responsibly.</p>
+    </section>
+  </main>
 </body>
 </html>

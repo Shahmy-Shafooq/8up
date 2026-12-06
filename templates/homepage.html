@@ -3,349 +3,476 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusBites — Student Food & Business Discovery</title>
+  <title>CampusBites Cyberjaya — For You Homepage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --text: #1a1d20;
-      --muted: #6c757d;
-      --accent: #ff4d4f;
-      --accent-soft: #fff1f0;
-      --border: #e9ecef;
-      --radius: 14px;
+      --ink: #171717;
+      --muted: #777875;
+      --line: #e7e7e2;
+      --lime: #d7f36a;
+      --paper: #f7f8f2;
+      --dark-panel: #1d2118;
+      --card-border: #edede8;
+      --btn-text: #1b2012;
+      --lime-hover: #c9e85a;
+      --focus-border: #899d43;
+      --focus-ring: rgba(215, 243, 106, 0.25);
+      --inactive-tab: #9a9b96;
+      --placeholder: #b0b1ab;
+      --fine-print: #a4a59f;
+      --success-green: #47721d;
+      --error-red: #a33d32;
+      --switch-link: #29321b;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
-    .search-bar {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      width: 260px;
-      font-size: 0.9rem;
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
     }
 
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
-    h2 { font-size: 1.3rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    section { margin-bottom: 40px; }
-
-    /* 1. Business Discovery Feed (Featured Vendors, Active Sellers, Daily Specials) */
-    .filter-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
-    .tab {
-      padding: 8px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
+    /* Hide scrollbars for clean horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
-
-    .vendor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .vendor-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 18px;
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease;
-    }
-    .vendor-card:hover { transform: translateY(-3px); }
-    .badge-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.75rem; font-weight: 700; }
-    .badge-featured { background: #fff7e6; color: #d46b08; padding: 3px 8px; border-radius: 6px; }
-    .badge-live { color: #28a745; display: flex; align-items: center; gap: 4px; }
-    .dot { width: 8px; height: 8px; background: #28a745; border-radius: 50%; display: inline-block; }
-    .special-box {
-      margin-top: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
-    /* 2. TikTok-Style Food Discovery Feed */
-    .reels-track {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 12px;
+    /* Custom Design System Utilities */
+    .btn-lime {
+      background-color: var(--lime);
+      color: var(--btn-text);
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    .reel-card {
-      flex: 0 0 260px;
-      height: 440px;
-      border-radius: 18px;
-      position: relative;
-      overflow: hidden;
-      scroll-snap-align: start;
-      background: #111;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
+    .btn-lime:hover {
+      background-color: var(--lime-hover);
     }
-    .reel-card video, .reel-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.75;
-      z-index: 0;
-    }
-    .reel-top, .reel-bottom { position: relative; z-index: 1; }
-    .reel-tag {
-      background: rgba(0,0,0,0.6);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .reel-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
-    .reel-info h4 { font-size: 1rem; margin-bottom: 4px; }
-    .reel-info p { font-size: 0.8rem; opacity: 0.9; }
-    .reel-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .action-btn {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: #fff;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.1rem;
-      backdrop-filter: blur(4px);
-    }
-    .action-btn.liked { background: var(--accent); }
-    .count-label { font-size: 0.75rem; font-weight: 700; margin-top: 2px; text-align: center; }
 
-    /* 3. Trending Dishes & Engagement Counters */
-    .trending-list { display: flex; flex-direction: column; gap: 12px; }
-    .dish-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .custom-input {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .dish-rank { font-size: 1.2rem; font-weight: 800; color: var(--accent); width: 32px; }
-    .dish-meta { flex: 1; min-width: 200px; }
-    .dish-meta h4 { font-size: 1rem; }
-    .dish-meta span { font-size: 0.85rem; color: var(--muted); }
-    .engagement-group { display: flex; gap: 10px; }
-    .eng-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .custom-input::placeholder {
+      color: var(--placeholder);
     }
-    .eng-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .custom-input:focus {
+      outline: none;
+      border-color: var(--focus-border);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .custom-card {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 16px rgba(30, 35, 20, 0.08);
+    }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-  <header>
-    <div class="logo">CampusBites</div>
-    <input type="text" class="search-bar" id="searchInput" placeholder="Search sellers, dishes, reviews..." />
-  </header>
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER HOMEPAGE ("For You")                                 -->
+  <!-- ===================================================================== -->
+  <div id="customer-view">
+    
+    <!-- Top Header Bar -->
+    <header style="background-color: #ffffff; border-bottom: 1px solid var(--line);" class="sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        
+        <!-- Brand Logo: Horizontal/Vertical 8 (Infinity) in a box + "UP" beside it -->
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <div style="background-color: #1d2118; color: #d7f36a;" class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">
+            <!-- Infinity / sideways-8 SVG matching sketch -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+            </svg>
+          </div>
+          <span style="color: var(--ink);" class="text-xl font-extrabold tracking-tight">
+            UP
+          </span>
+        </div>
 
-  <main class="container">
-
-    <!-- 1. BUSINESS DISCOVERY FEED -->
-    <section>
-      <h2>🏪 Business Discovery Feed</h2>
-      <div class="filter-tabs">
-        <button class="tab active" data-filter="all">All Businesses</button>
-        <button class="tab" data-filter="featured">⭐ Featured Vendors</button>
-        <button class="tab" data-filter="special">🔥 Daily Specials</button>
+        <!-- Location Pill (Restricted to Cyberjaya) -->
+        <div style="background-color: var(--paper); border: 1px solid var(--line); color: var(--ink);" class="flex items-center gap-2 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full">
+          <svg style="color: var(--success-green);" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Cyberjaya, Selangor (Campus Zone)</span>
+        </div>
       </div>
-      <div class="vendor-grid" id="vendorGrid"></div>
-    </section>
 
-    <!-- 2. TIKTOK-STYLE FOOD DISCOVERY FEED -->
-    <section>
-      <h2>📱 Food Reviews & Student Seller Clips</h2>
-      <div class="reels-track" id="reelsTrack"></div>
-    </section>
+      <!-- Sub-Navigation Bar: ONLY the 3 requested icons + Search -->
+      <div style="border-top: 1px solid var(--line);" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 sm:py-0">
+        
+        <!-- The 3 Required Navigation Icons -->
+        <nav class="flex items-center gap-7 overflow-x-auto no-scrollbar">
+          
+          <!-- 1. Home Icon + "For You" (Active Tab with #1d2118 underline) -->
+          <button id="tab-foryou" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="border-bottom: 2px solid #1d2118; color: var(--ink);" class="flex items-center gap-2 py-3.5 font-bold text-sm whitespace-nowrap transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span>For You</span>
+          </button>
 
-    <!-- 3. TRENDING DISHES & ENGAGEMENT COUNTERS -->
-    <section>
-      <h2>📈 Trending Dishes</h2>
-      <div class="trending-list" id="trendingList"></div>
-    </section>
+          <!-- 2. Shops Icon + "shops" (Links to future shops.html) -->
+          <a href="#shops-page-placeholder" onclick="handleFuturePage(event, 'shops.html', 'Shops Directory Page')" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span>shops</span>
+          </a>
 
-  </main>
+          <!-- 3. Money Icon + "calculator" (No page built yet) -->
+          <button type="button" onclick="handleFuturePage(event, null, 'Calculator Feature')" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>calculator</span>
+          </button>
+
+        </nav>
+
+        <!-- Search Bar -->
+        <div class="relative w-full sm:w-80 mb-2 sm:mb-0">
+          <svg style="color: var(--placeholder);" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input id="customer-search" type="text" oninput="filterCustomerContent()" placeholder="Search Cyberjaya shops, hot deals..." class="custom-input w-full rounded-full pl-10 pr-4 py-2 text-sm" />
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER ("For You" Homepage — No Filter/Sort sidebar) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+      <!-- SECTION 1: HOT DEALS (Business Discovery Card Design, ready to connect to another page later) -->
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 style="color: var(--ink);" class="text-2xl font-extrabold tracking-tight">Hot Deals</h2>
+            <p style="color: var(--muted);" class="text-sm">Active student sellers, featured vendors & daily specials in Cyberjaya</p>
+          </div>
+        </div>
+
+        <!-- Grid matching the Business Discovery Feed cards (without the filter tabs) -->
+        <div id="hot-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 2: DISCOVER MORE (Food Reviews & Student Seller Clips) -->
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 style="color: var(--ink);" class="text-2xl font-extrabold tracking-tight">Discover more</h2>
+            <p style="color: var(--muted);" class="text-sm">Food Reviews & Student Seller Clips around Cyberjaya</p>
+          </div>
+          <div class="hidden sm:flex gap-2">
+            <button onclick="scrollContainer('clips-track', -300)" style="border: 1px solid var(--line); color: var(--ink);" class="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-50 shadow-sm">←</button>
+            <button onclick="scrollContainer('clips-track', 300)" style="border: 1px solid var(--line); color: var(--ink);" class="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-gray-50 shadow-sm">→</button>
+          </div>
+        </div>
+
+        <div id="clips-track" class="flex gap-4 overflow-x-auto no-scrollbar pb-2 scroll-smooth">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: ALL RESTAURANTS (Strictly Limited to Cyberjaya Locations) -->
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 style="color: var(--ink);" class="text-2xl font-extrabold tracking-tight">All Restaurants in Cyberjaya</h2>
+            <p style="color: var(--muted);" class="text-sm">Every registered campus stall & shop location verified within Cyberjaya</p>
+          </div>
+          <span style="background-color: var(--lime); color: var(--btn-text);" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full">
+            📍 Cyberjaya Zone Only
+          </span>
+        </div>
+
+        <div id="all-restaurants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Bottom Info Section (Adapted for Cyberjaya) -->
+      <section style="border-top: 1px solid var(--line);" class="pt-10 mt-10">
+        <h3 style="color: var(--ink);" class="text-xl font-bold mb-4 text-center">Student Food & Business Hub in Cyberjaya</h3>
+        <div style="color: var(--muted);" class="max-w-3xl mx-auto text-sm space-y-2.5">
+          <p>✓ Built for students across MMU, Limkokwing, CUCMS, and Tamarind Square.</p>
+          <p>✓ Support fellow student entrepreneurs selling homemade meals, baked goods, and late-night snacks.</p>
+          <p>✓ Every location pin is verified within Cyberjaya for quick campus pick-up or dorm delivery.</p>
+        </div>
+        <p style="color: var(--fine-print);" class="text-xs text-center mt-6">
+          UP Cyberjaya • Student Marketplace
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" style="background-color: #1d2118; color: #ffffff; border: 1px solid #d7f36a;" class="fixed bottom-5 right-5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    Notification
+  </div>
 
   <script>
-    // --- MOCK DATA (Replace with fetch() calls to your backend API later) ---
-    const vendors = [
-      { name: "Nasi Lemak Dorm 4", category: "Student Kitchen", active: true, featured: true, special: "20% Off Ayam Goreng Combo until 8 PM" },
-      { name: "Brew & Study Coffee", category: "Campus Cafe", active: true, featured: true, special: "Free Iced Latte upgrade with any bagel" },
-      { name: "Aisha's Matcha & Bakes", category: "Student Baker", active: true, featured: false, special: "Buy 2 Burnt Cheesecakes, Get 1 Free" },
-      { name: "Midnight Smash Burgers", category: "Food Truck", active: false, featured: false, special: null }
+    // =========================================================================
+    // SHARED DATA STATE
+    // =========================================================================
+    const hotDealsData = [
+      {
+        id: 1,
+        shop: "Nasi Lemak Dorm 4",
+        category: "Student Kitchen",
+        active: true,
+        featured: true,
+        special: "20% Off Ayam Goreng Combo until 8 PM",
+        targetPage: "shop-detail.html?id=1"
+      },
+      {
+        id: 2,
+        shop: "Brew & Study Coffee",
+        category: "Campus Cafe",
+        active: true,
+        featured: true,
+        special: "Free Iced Latte upgrade with any bagel",
+        targetPage: "shop-detail.html?id=2"
+      },
+      {
+        id: 3,
+        shop: "Aisha's Matcha & Bakes",
+        category: "Student Baker",
+        active: true,
+        featured: false,
+        special: "Buy 2 Burnt Cheesecakes, Get 1 Free",
+        targetPage: "shop-detail.html?id=3"
+      },
+      {
+        id: 4,
+        shop: "Midnight Smash Burgers",
+        category: "Food Truck",
+        active: false,
+        featured: false,
+        special: null,
+        targetPage: "shop-detail.html?id=4"
+      }
     ];
 
-    const clips = [
-      { id: 1, tag: "Student Seller Clip", title: "Fresh Batch Brownies!", author: "@aisha.bakes", likes: 342, views: "2.1k", bg: "linear-gradient(135deg, #ff758c, #ff7eb3)" },
-      { id: 2, tag: "Food Review", title: "Rating RM6 Campus Ramen", author: "@foodie_danish", likes: 891, views: "5.4k", bg: "linear-gradient(135deg, #43e97b, #38f9d7)" },
-      { id: 3, tag: "Student Seller Clip", title: "POV: Packing 50 Lunchboxes", author: "@nasilemak_d4", likes: 519, views: "3.8k", bg: "linear-gradient(135deg, #fa709a, #fee140)" },
-      { id: 4, tag: "Food Review", title: "Best Iced Matcha on Campus?", author: "@sara.eats", likes: 410, views: "1.9k", bg: "linear-gradient(135deg, #667eea, #764ba2)" }
+    const clipsData = [
+      {
+        id: 101,
+        tag: "Student Seller Clip",
+        title: "Packing 40 boxes of Sambal Gepuk for MMU!",
+        author: "@gepuk.mmu",
+        views: "3.2k",
+        likes: 284,
+        liked: false,
+        bgColor: "#1d2118"
+      },
+      {
+        id: 102,
+        tag: "Food Review",
+        title: "Honest review: RM6 Ramen at Tamarind Square",
+        author: "@cyberjaya.eats",
+        views: "5.8k",
+        likes: 612,
+        liked: false,
+        bgColor: "#29321b"
+      },
+      {
+        id: 103,
+        tag: "Student Seller Clip",
+        title: "Fresh batch brownies out of the dorm oven",
+        author: "@aisha.bakes",
+        views: "1.9k",
+        likes: 195,
+        liked: false,
+        bgColor: "#1b2012"
+      },
+      {
+        id: 104,
+        tag: "Food Review",
+        title: "Top 3 late-night supper spots in Mutiara Ville",
+        author: "@limkokwing.foodie",
+        views: "4.1k",
+        likes: 430,
+        liked: false,
+        bgColor: "#23291b"
+      }
     ];
 
-    const trendingDishes = [
-      { id: 101, name: "Spicy Korean Popcorn Chicken", vendor: "Dorm 4 Kitchen", orders: 148, likes: 312, liked: false },
-      { id: 102, name: "Strawberry Matcha Cloud", vendor: "Aisha's Matcha & Bakes", orders: 121, likes: 289, liked: false },
-      { id: 103, name: "Double Cheesy Smash Burger", vendor: "Midnight Smash Burgers", orders: 97, likes: 204, liked: false }
+    const restaurantsData = [
+      {
+        id: 201,
+        name: "Warung Student MMU",
+        location: "MMU Cyberjaya Campus",
+        category: "Malaysian • Student Seller",
+        rating: "4.9",
+        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 202,
+        name: "Kopi & Study Corner",
+        location: "Tamarind Square, Cyberjaya",
+        category: "Coffee • Pastries",
+        rating: "4.8",
+        image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 203,
+        name: "Mutiara Ville Night Bites",
+        location: "Mutiara Ville, Cyberjaya",
+        category: "Burgers • Western",
+        rating: "4.7",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 204,
+        name: "Shaftsbury Shawarma Express",
+        location: "Shaftsbury Square, Cyberjaya",
+        category: "Middle Eastern • Wraps",
+        rating: "4.8",
+        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
+      }
     ];
 
-    // --- RENDER FUNCTIONS ---
+    // =========================================================================
+    // RENDER FUNCTIONS FOR "FOR YOU" HOMEPAGE
+    // =========================================================================
+    function renderAll() {
+      const query = (document.getElementById("customer-search")?.value || "").toLowerCase();
 
-    // 1. Render Business Discovery Feed
-    function renderVendors(filter = "all", query = "") {
-      const grid = document.getElementById("vendorGrid");
-      const filtered = vendors.filter(v => {
-        const matchesFilter =
-          filter === "all" ||
-          (filter === "featured" && v.featured) ||
-          (filter === "special" && v.special !== null);
-        const matchesQuery = v.name.toLowerCase().includes(query.toLowerCase());
-        return matchesFilter && matchesQuery;
-      });
-
-      grid.innerHTML = filtered.map(v => `
-        <div class="vendor-card">
-          <div class="badge-row">
-            ${v.featured ? '<span class="badge-featured">⭐ Featured</span>' : '<span></span>'}
-            <span class="badge-live" style="color:${v.active ? '#28a745' : '#6c757d'}">
-              <span class="dot" style="background:${v.active ? '#28a745' : '#6c757d'}"></span>
-              ${v.active ? 'Open Now' : 'Offline'}
+      // 1. Render Hot Deals (Restored Business Discovery Card layout, clickable for future page link)
+      const hotDealsGrid = document.getElementById("hot-deals-grid");
+      const filteredDeals = hotDealsData.filter(d =>
+        d.shop.toLowerCase().includes(query) ||
+        d.category.toLowerCase().includes(query) ||
+        (d.special && d.special.toLowerCase().includes(query))
+      );
+      hotDealsGrid.innerHTML = filteredDeals.map(deal => `
+        <a href="#${deal.targetPage}" onclick="handleFuturePage(event, '${deal.targetPage}', '${deal.shop.replace(/'/g, "\\'")}')" class="custom-card rounded-2xl p-5 hover:translate-y-[-2px] transition block cursor-pointer">
+          <div class="flex items-center justify-between mb-3 text-xs font-bold">
+            ${deal.featured
+              ? `<span style="background-color: var(--lime); color: var(--btn-text);" class="px-2.5 py-1 rounded-md">⭐ Featured</span>`
+              : `<span></span>`}
+            <span style="color: ${deal.active ? 'var(--success-green)' : 'var(--muted)'};" class="flex items-center gap-1.5">
+              <span style="background-color: ${deal.active ? 'var(--success-green)' : 'var(--muted)'};" class="w-2 h-2 rounded-full inline-block"></span>
+              ${deal.active ? 'Open Now' : 'Offline'}
             </span>
           </div>
-          <h3>${v.name}</h3>
-          <p style="color:var(--muted); font-size:0.85rem; margin-top:4px;">${v.category}</p>
-          ${v.special ? `<div class="special-box">🔥 ${v.special}</div>` : ''}
-        </div>
+          <h3 style="color: var(--ink);" class="text-lg font-extrabold">${deal.shop}</h3>
+          <p style="color: var(--muted);" class="text-xs mt-0.5">${deal.category}</p>
+          ${deal.special
+            ? `<div style="background-color: var(--paper); border: 1px solid var(--line); color: var(--ink);" class="mt-3.5 px-3 py-2 rounded-xl text-xs font-semibold">
+                🔥 ${deal.special}
+               </div>`
+            : ''}
+        </a>
       `).join("");
-    }
 
-    // 2. Render TikTok-Style Clips
-    function renderClips() {
-      const track = document.getElementById("reelsTrack");
-      track.innerHTML = clips.map(clip => `
-        <div class="reel-card">
-          <div class="reel-bg" style="background: ${clip.bg};"></div>
-          <!-- Replace the div above with: <video src="your-video.mp4" autoplay muted loop playsinline></video> -->
-          <div class="reel-top">
-            <span class="reel-tag">${clip.tag}</span>
+      // 2. Render Discover More (Food Reviews & Student Seller Clips)
+      const clipsTrack = document.getElementById("clips-track");
+      const filteredClips = clipsData.filter(c =>
+        c.title.toLowerCase().includes(query) || c.author.toLowerCase().includes(query)
+      );
+      clipsTrack.innerHTML = filteredClips.map(clip => `
+        <div style="background-color: ${clip.bgColor}; border: 1px solid #29321b;" class="flex-none w-56 sm:w-60 h-96 rounded-2xl p-4 text-white flex flex-col justify-between relative overflow-hidden shadow-sm">
+          <div class="flex items-center justify-between z-10">
+            <span style="background-color: var(--lime); color: var(--btn-text);" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full">
+              ${clip.tag}
+            </span>
+            <span style="color: #c4c7bc;" class="text-xs font-semibold bg-black/40 px-2 py-0.5 rounded-full">▶ ${clip.views}</span>
           </div>
-          <div class="reel-bottom">
-            <div class="reel-info">
-              <h4>${clip.title}</h4>
-              <p>${clip.author} • ${clip.views} views</p>
+
+          <div class="flex items-end justify-between gap-2 z-10">
+            <div>
+              <p class="font-bold text-sm leading-snug text-white">${clip.title}</p>
+              <p style="color: #9ca18f;" class="text-xs mt-1 font-medium">${clip.author}</p>
             </div>
-            <div class="reel-actions">
-              <div>
-                <button class="action-btn" onclick="toggleClipLike(${clip.id}, this)">♥</button>
-                <div class="count-label" id="clip-likes-${clip.id}">${clip.likes}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleClipLike(id, btn) {
-      const clip = clips.find(c => c.id === id);
-      const isLiked = btn.classList.toggle("liked");
-      clip.likes += isLiked ? 1 : -1;
-      document.getElementById(`clip-likes-${id}`).textContent = clip.likes;
-    }
-
-    // 3. Render Trending Dishes & Engagement Counters
-    function renderTrending() {
-      const list = document.getElementById("trendingList");
-      list.innerHTML = trendingDishes.map((dish, idx) => `
-        <div class="dish-row">
-          <div class="dish-rank">#${idx + 1}</div>
-          <div class="dish-meta">
-            <h4>${dish.name}</h4>
-            <span>by ${dish.vendor}</span>
-          </div>
-          <div class="engagement-group">
-            <button class="eng-btn ${dish.liked ? 'active' : ''}" onclick="toggleDishLike(${dish.id})">
-              ❤️ <span>${dish.likes}</span>
-            </button>
-            <button class="eng-btn" onclick="incrementOrder(${dish.id})">
-              🔥 <span>${dish.orders} ordered</span>
+            <button onclick="toggleClipLike(${clip.id})" class="flex flex-col items-center shrink-0">
+              <span style="background-color: ${clip.liked ? '#d7f36a' : 'rgba(255,255,255,0.15)'}; color: ${clip.liked ? '#1b2012' : '#ffffff'};" class="w-9 h-9 rounded-full flex items-center justify-center text-base font-bold transition">
+                ♥
+              </span>
+              <span style="color: #c4c7bc;" class="text-[11px] font-bold mt-1">${clip.likes}</span>
             </button>
           </div>
         </div>
       `).join("");
+
+      // 3. Render All Restaurants in Cyberjaya
+      const restGrid = document.getElementById("all-restaurants-grid");
+      const filteredRests = restaurantsData.filter(r =>
+        r.name.toLowerCase().includes(query) || r.location.toLowerCase().includes(query)
+      );
+
+      restGrid.innerHTML = filteredRests.map(rest => `
+        <div class="custom-card rounded-2xl overflow-hidden hover:translate-y-[-2px] transition group cursor-pointer">
+          <div class="relative h-44 bg-gray-100 overflow-hidden">
+            <img src="${rest.image}" alt="${rest.name}" onerror="this.src='https://placehold.co/600x400/f7f8f2/171717?text=Cyberjaya+Shop'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span style="background-color: #1d2118; color: #ffffff;" class="absolute bottom-2.5 left-2.5 text-xs font-semibold px-2.5 py-1 rounded-lg shadow-sm">
+              📍 ${rest.location}
+            </span>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 style="color: var(--ink);" class="font-bold text-base truncate">${rest.name}</h3>
+              <span style="background-color: var(--lime); color: var(--btn-text);" class="text-xs font-extrabold px-2 py-0.5 rounded-md shrink-0">★ ${rest.rating}</span>
+            </div>
+            <p style="color: var(--muted);" class="text-xs mt-1">${rest.category}</p>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function toggleDishLike(id) {
-      const dish = trendingDishes.find(d => d.id === id);
-      dish.liked = !dish.liked;
-      dish.likes += dish.liked ? 1 : -1;
-      renderTrending();
+    // =========================================================================
+    // INTERACTIVE HANDLERS
+    // =========================================================================
+    function handleFuturePage(e, fileName, featureLabel) {
+      e.preventDefault();
+      if (fileName) {
+        showToast(`${featureLabel}: Ready to link to ${fileName}`);
+      } else {
+        showToast(`${featureLabel}: Coming soon (not created yet)`);
+      }
     }
 
-    function incrementOrder(id) {
-      const dish = trendingDishes.find(d => d.id === id);
-      dish.orders += 1;
-      renderTrending();
+    function toggleClipLike(id) {
+      const clip = clipsData.find(c => c.id === id);
+      if (clip) {
+        clip.liked = !clip.liked;
+        clip.likes += clip.liked ? 1 : -1;
+        renderAll();
+      }
     }
 
-    // --- EVENT LISTENERS ---
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        renderVendors(tab.dataset.filter, document.getElementById("searchInput").value);
-      });
-    });
+    function filterCustomerContent() {
+      renderAll();
+    }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      const activeFilter = document.querySelector(".tab.active").dataset.filter;
-      renderVendors(activeFilter, e.target.value);
-    });
+    function scrollContainer(id, offset) {
+      document.getElementById(id).scrollBy({ left: offset, behavior: "smooth" });
+    }
 
-    // Initial Load
-    renderVendors();
-    renderClips();
-    renderTrending();
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3000);
+    }
+
+    // Initial Render
+    renderAll();
   </script>
 </body>
 </html>
