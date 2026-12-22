@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Edit storefront | 8UP{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/store.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>{{ "Set up your storefront" if first_time else "Edit storefront" }}</h1>
+{% if first_time %}<p class="empty">Tell customers about your business. You can change all of this later.</p>{% endif %}
+
+<form method="POST" class="form-card wide">
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <h3 class="form-section">Business</h3>
+    <label for="business_name">Business name</label>
+    <input id="business_name" name="business_name" required maxlength="80" placeholder="e.g. Nasi Lemak Dorm 4"
+           value="{{ store['business_name'] if store else '' }}">
+
+    <label for="category">Category</label>
+    <input id="category" name="category" maxlength="40" placeholder="e.g. Student Kitchen"
+           value="{{ store['category'] if store and store['category'] else '' }}">
+
+    <label for="description">About your business</label>
+    <textarea id="description" name="description" maxlength="1000"
+              placeholder="What do you sell? What makes it special?">{{ store['description'] if store and store['description'] else '' }}</textarea>
+
+    <label for="address">Pick-up location</label>
+    <input id="address" name="address" maxlength="200" placeholder="e.g. Block C, MMU Cyberjaya"
+           value="{{ store['address'] if store and store['address'] else '' }}">
+
+    <h3 class="form-section">Opening hours</h3>
+    <small class="hint">Tick “Closed” for days off. A day with no times is saved as closed.</small>
+    <div class="hours-edit">
+        {% for h in hours %}
+        <div class="hours-row">
+            <span class="day">{{ h['name'] }}</span>
+            <input type="time" name="open_{{ h['day'] }}" value="{{ h['opens'] or '' }}" aria-label="{{ h['name'] }} opens">
+            <span>to</span>
+            <input type="time" name="close_{{ h['day'] }}" value="{{ h['closes'] or '' }}" aria-label="{{ h['name'] }} closes">
+            <label class="check"><input type="checkbox" name="closed_{{ h['day'] }}" value="1" {{ 'checked' if h['is_closed'] }}> Closed</label>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="form-section">Delivery zones</h3>
+    <small class="hint">Where do you deliver? Leave fee at 0 for free delivery. Empty rows are ignored.</small>
+    <div class="zones-edit">
+        {% for z in zones %}
+        <div class="zone-row">
+            <input name="zone_name" maxlength="60" placeholder="Area, e.g. MMU Campus" value="{{ z['name'] }}" aria-label="Zone name">
+            <input name="zone_fee" type="number" step="0.10" min="0" placeholder="Fee RM" value="{{ z['fee'] }}" aria-label="Delivery fee">
+            <input name="zone_min" type="number" step="0.10" min="0" placeholder="Min order RM" value="{{ z['min_order'] }}" aria-label="Minimum order">
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="form-section">Contact links</h3>
+    <small class="hint">Just the number or username, not the full link.</small>
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" placeholder="012-345 6789" value="{{ store['phone'] if store and store['phone'] else '' }}">
+    <label for="whatsapp">WhatsApp number</label>
+    <input id="whatsapp" name="whatsapp" placeholder="012-345 6789" value="{{ store['whatsapp'] if store and store['whatsapp'] else '' }}">
+    <label for="instagram">Instagram username</label>
+    <input id="instagram" name="instagram" placeholder="yourshop" value="{{ store['instagram'] if store and store['instagram'] else '' }}">
+    <label for="facebook">Facebook page name</label>
+    <input id="facebook" name="facebook" placeholder="yourshop" value="{{ store['facebook'] if store and store['facebook'] else '' }}">
+    <label for="tiktok">TikTok username</label>
+    <input id="tiktok" name="tiktok" placeholder="yourshop" value="{{ store['tiktok'] if store and store['tiktok'] else '' }}">
+
+    <div class="form-actions">
+        <button type="submit" class="btn">Save storefront</button>
+        {% if not first_time %}<a href="{{ url_for('products.list_products') }}">Cancel</a>{% endif %}
+    </div>
+</form>
+
+<script>
+  // Grey out the time boxes for days marked Closed
+  document.querySelectorAll(".hours-row").forEach(function (row) {
+    var box = row.querySelector("input[type=checkbox]");
+    var times = row.querySelectorAll("input[type=time]");
+    function sync() { times.forEach(function (t) { t.disabled = box.checked; }); }
+    box.addEventListener("change", sync);
+    sync();
+  });
+</script>
+{% endblock %}
