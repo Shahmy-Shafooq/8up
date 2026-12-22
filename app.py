@@ -6,7 +6,16 @@ app = Flask(__name__)
 app.secret_key = 'change-this-to-any-long-random-text'
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB max upload
 app.register_blueprint(products_bp)
+from flask import Flask, render_template, request, redirect, url_for, session, flash
+import sqlite3
+from products import products_bp
+from storefront import store_bp                 # <- NEW (1): import
 
+app = Flask(__name__)
+app.secret_key = 'change-this-to-any-long-random-text'
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB max upload
+app.register_blueprint(products_bp)
+app.register_blueprint(store_bp)                # <- NEW (2): register
 # Initialize SQLite Database
 def init_db():
     conn = sqlite3.connect('database.db')
