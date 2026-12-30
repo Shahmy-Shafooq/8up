@@ -123,12 +123,13 @@
           </button>
 
           <!-- 2. Shops Icon + "shops" (Links to future shops.html) -->
-          <a href="#shops-page-placeholder" onclick="handleFuturePage(event, 'shops.html', 'Shops Directory Page')" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
+          <a href="/shops" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
             </svg>
             <span>shops</span>
           </a>
+          
 
           <!-- 3. Money Icon + "calculator" (No page built yet) -->
           <button type="button" onclick="handleFuturePage(event, null, 'Calculator Feature')" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
@@ -228,123 +229,7 @@
     // =========================================================================
     // SHARED DATA STATE
     // =========================================================================
-    const hotDealsData = [
-      {
-        id: 1,
-        shop: "Nasi Lemak Dorm 4",
-        category: "Student Kitchen",
-        active: true,
-        featured: true,
-        special: "20% Off Ayam Goreng Combo until 8 PM",
-        targetPage: "shop-detail.html?id=1"
-      },
-      {
-        id: 2,
-        shop: "Brew & Study Coffee",
-        category: "Campus Cafe",
-        active: true,
-        featured: true,
-        special: "Free Iced Latte upgrade with any bagel",
-        targetPage: "shop-detail.html?id=2"
-      },
-      {
-        id: 3,
-        shop: "Aisha's Matcha & Bakes",
-        category: "Student Baker",
-        active: true,
-        featured: false,
-        special: "Buy 2 Burnt Cheesecakes, Get 1 Free",
-        targetPage: "shop-detail.html?id=3"
-      },
-      {
-        id: 4,
-        shop: "Midnight Smash Burgers",
-        category: "Food Truck",
-        active: false,
-        featured: false,
-        special: null,
-        targetPage: "shop-detail.html?id=4"
-      }
-    ];
-
-    const clipsData = [
-      {
-        id: 101,
-        tag: "Student Seller Clip",
-        title: "Packing 40 boxes of Sambal Gepuk for MMU!",
-        author: "@gepuk.mmu",
-        views: "3.2k",
-        likes: 284,
-        liked: false,
-        bgColor: "#1d2118"
-      },
-      {
-        id: 102,
-        tag: "Food Review",
-        title: "Honest review: RM6 Ramen at Tamarind Square",
-        author: "@cyberjaya.eats",
-        views: "5.8k",
-        likes: 612,
-        liked: false,
-        bgColor: "#29321b"
-      },
-      {
-        id: 103,
-        tag: "Student Seller Clip",
-        title: "Fresh batch brownies out of the dorm oven",
-        author: "@aisha.bakes",
-        views: "1.9k",
-        likes: 195,
-        liked: false,
-        bgColor: "#1b2012"
-      },
-      {
-        id: 104,
-        tag: "Food Review",
-        title: "Top 3 late-night supper spots in Mutiara Ville",
-        author: "@limkokwing.foodie",
-        views: "4.1k",
-        likes: 430,
-        liked: false,
-        bgColor: "#23291b"
-      }
-    ];
-
-    const restaurantsData = [
-      {
-        id: 201,
-        name: "Warung Student MMU",
-        location: "MMU Cyberjaya Campus",
-        category: "Malaysian • Student Seller",
-        rating: "4.9",
-        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 202,
-        name: "Kopi & Study Corner",
-        location: "Tamarind Square, Cyberjaya",
-        category: "Coffee • Pastries",
-        rating: "4.8",
-        image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 203,
-        name: "Mutiara Ville Night Bites",
-        location: "Mutiara Ville, Cyberjaya",
-        category: "Burgers • Western",
-        rating: "4.7",
-        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 204,
-        name: "Shaftsbury Shawarma Express",
-        location: "Shaftsbury Square, Cyberjaya",
-        category: "Middle Eastern • Wraps",
-        rating: "4.8",
-        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
-      }
-    ];
-
+    
     // =========================================================================
     // RENDER FUNCTIONS FOR "FOR YOU" HOMEPAGE
     // =========================================================================

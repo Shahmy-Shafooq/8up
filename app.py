@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
 from products import products_bp
+from db import get_db, init_db
+
 
 app = Flask(__name__)
 app.secret_key = 'change-this-to-any-long-random-text'
@@ -119,6 +121,18 @@ def delete_user(user_id):
 @app.route('/home')
 def home():
     return render_template('homepage.html')
+
+
+
+@app.route("/shops")
+def shops():
+    conn = get_db()
+    shop_rows = conn.execute(
+        "SELECT * FROM vendors ORDER BY name COLLATE NOCASE ASC"
+    ).fetchall()
+    conn.close()
+
+    return render_template("shops.html", shops=shop_rows)
 
 if __name__ == '__main__':
     init_db()

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 up - Shops Directory (Cyberjaya)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #777875;
+      --line: #e7e7e2;
+      --lime: #d7f36a;
+      --paper: #f7f8f2;
+      --dark-panel: #1d2118;
+      --card-border: #edede8;
+      --btn-text: #1b2012;
+      --lime-hover: #c9e85a;
+      --inactive-tab: #9a9b96;
+      --success-green: #47721d;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .custom-card {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 16px rgba(30, 35, 20, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Header Bar -->
+  <header style="background-color: #ffffff; border-bottom: 1px solid var(--line);" class="sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5">
+        <div style="background-color: #1d2118; color: #d7f36a;" class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+          </svg>
+        </div>
+        <span style="color: var(--ink);" class="text-xl font-extrabold tracking-tight">UP</span>
+      </a>
+
+      <div style="background-color: var(--paper); border: 1px solid var(--line); color: var(--ink);" class="flex items-center gap-2 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full">
+        <svg style="color: var(--success-green);" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Cyberjaya, Selangor (Campus Zone)</span>
+      </div>
+    </div>
+
+    <!-- Sub-Navigation Bar -->
+    <div style="border-top: 1px solid var(--line);" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+      <nav class="flex items-center gap-7">
+        <a href="/" style="color: var(--inactive-tab);" class="flex items-center gap-2 py-3.5 border-b-2 border-transparent hover:text-[#171717] font-semibold text-sm whitespace-nowrap transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span>For You</span>
+        </a>
+
+        <a href="/shops" style="border-bottom: 2px solid #1d2118; color: var(--ink);" class="flex items-center gap-2 py-3.5 font-bold text-sm whitespace-nowrap transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span>shops</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Vertical Alphabetical Shops List -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-between gap-3 mb-6">
+      <div>
+        <h1 style="color: var(--ink);" class="text-2xl font-extrabold tracking-tight">All Shops (A–Z)</h1>
+        <p style="color: var(--muted);" class="text-sm">Listed vertically in alphabetical order from your database</p>
+      </div>
+      <span style="background-color: var(--lime); color: var(--btn-text);" class="text-xs font-bold px-3 py-1.5 rounded-full">
+        {{ shops|length }} {{ 'Shop' if shops|length == 1 else 'Shops' }}
+      </span>
+    </div>
+
+    {% if shops %}
+      <div class="flex flex-col gap-3.5">
+        {% for shop in shops %}
+          <div class="custom-card rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 style="color: var(--ink);" class="text-lg font-extrabold">{{ shop['name'] }}</h2>
+                {% if shop['tag'] %}
+                  <span style="background-color: var(--paper); border: 1px solid var(--line); color: var(--ink);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                    {{ shop['tag'] }}
+                  </span>
+                {% endif %}
+              </div>
+              {% if shop['promo'] %}
+                <p style="color: var(--muted);" class="text-sm mt-1">{{ shop['promo'] }}</p>
+              {% endif %}
+            </div>
+
+            {% if shop['rating'] is not none %}
+              <span style="background-color: var(--lime); color: var(--btn-text);" class="text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0">
+                ★ {{ shop['rating'] }}
+              </span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="custom-card rounded-2xl p-8 text-center">
+        <p style="color: var(--ink);" class="font-bold">No shops found in the database yet.</p>
+        <p style="color: var(--muted);" class="text-sm mt-1">Add rows to your table in SQLite and refresh this page.</p>
+      </div>
+    {% endif %}
+  </main>
+
+</body>
+</html>
